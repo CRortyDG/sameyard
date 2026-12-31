@@ -7,7 +7,6 @@
 
   document.title = window.SITE.name;
   $("name").textContent = window.SITE.name;
-  $("tagline").textContent = window.SITE.tagline;
 
   // Longer lines get smaller letters so the sign never overflows.
   const fit = (el, s) => {
@@ -26,6 +25,7 @@
     $("from-name").className = "lang " + from;
     $("to-name").className = "lang " + to;
     $("from-name").textContent = NAMES[from];
+    $("tagline").textContent = window.SITE.tagline.replace("{from}", NAMES[from].toLowerCase()).replace("{to}", NAMES[to].toLowerCase());
     $("to-name").textContent = NAMES[to];
     $("out").textContent = result ? result.text : "";
     const notes = { exact: "", close: "Closest phrase we know", words: "Word for word, sorry", shrug: "We don't speak that one yet", "wrong-side": `That's already ${NAMES[to]}.` };
